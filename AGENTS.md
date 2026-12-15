@@ -1,3 +1,13 @@
+# Agent rules
+
+These rules apply to every agent working on this repo.
+
+- Always commit and push directly to `main`. Do not open pull requests.
+- `public/CNAME` must stay exactly `daily.zhengnian.win`. Never change it.
+- Do not upgrade Next.js or any dependency unless the user asks.
+- Never touch the `Norah-XWH/my-day` repo.
+- After every push, wait for the GitHub Pages deploy to finish and confirm https://daily.zhengnian.win loads.
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 ## This is NOT the Next.js you know
