@@ -1,7 +1,7 @@
 "use client"
 
 import { useEffect, useRef, useState, useSyncExternalStore, type ChangeEvent } from "react"
-import { BookOpen, CalendarDays, ChevronLeft, ChevronRight, ListChecks, Timer } from "lucide-react"
+import { BookOpen, CalendarDays, ChartColumnIncreasing, ChevronLeft, ChevronRight, ListChecks } from "lucide-react"
 import { DailyTodo } from "@/components/daily-todo"
 import { PerformanceBars } from "@/components/history-view"
 import { ReadmePage } from "@/components/readme-page"
@@ -578,7 +578,7 @@ function DayScreen({
             ["day", "Today", CalendarDays],
             ["readme", "I AM...", BookOpen],
             ["todo", "To-do", ListChecks],
-            ["project", "Goals", Timer],
+            ["project", "Goals", ChartColumnIncreasing],
           ] as const
         ).map(([id, label, Icon]) => {
           const active = view === id
