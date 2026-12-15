@@ -91,8 +91,8 @@ function StairUp({ className, strokeWidth = 2 }: { className?: string; strokeWid
       className={className}
       aria-hidden="true"
     >
-      <path d="M4 20 7 17h3l3-3h3l3-3" />
-      <path d="M16 11h3v3" />
+      <path d="M3.5 21 6.5 14h3L12.5 7h3L18.5 3" />
+      <path d="M15.2 3H18.5V6.3" />
     </svg>
   )
 }
