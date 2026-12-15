@@ -41,7 +41,7 @@ export function SkillPage({ goals, onChange }: SkillPageProps) {
   return (
     <section className="mt-4 flex min-h-0 flex-1 flex-col" aria-label="Goals">
       {goals.length === 0 ? (
-        <p className="text-sm leading-6 text-[#123e3a]/75">Long-term goals. Open one to list the smaller goals inside it.</p>
+        <p className="text-lg leading-7 text-[#123e3a]/75">Long-term goals. Open one to list the smaller goals inside it.</p>
       ) : (
         <ul className="flex flex-col gap-2">
           {goals.map((goal) => (
@@ -67,7 +67,7 @@ export function SkillPage({ goals, onChange }: SkillPageProps) {
       <Button
         type="button"
         variant="outline"
-        className="mt-3 h-11 w-full border-[#123e3a]/20 bg-white/70 text-[#123e3a]"
+        className="mt-3 h-12 w-full border-[#123e3a]/20 bg-white/70 text-lg text-[#123e3a]"
         onClick={addGoal}
       >
         Add a goal
@@ -108,13 +108,13 @@ function GoalCard({
         <div className="px-3 pt-3">
           <div className="flex items-start gap-2">
             <label className="min-w-0 flex-1">
-              <span className="text-xs font-medium text-[#123e3a]/65">Goal</span>
+              <span className="text-sm font-medium text-[#123e3a]/65">Goal</span>
               <input
                 id={`goal-title-${goal.id}`}
                 value={goal.title}
                 aria-label="Goal"
                 onChange={(event) => onTitle(event.target.value)}
-                className="mt-1 h-11 w-full rounded-lg border border-[#123e3a]/15 bg-white/80 px-3 text-base text-[#123e3a] outline-none"
+                className="mt-1 h-14 w-full rounded-lg border border-[#123e3a]/15 bg-white/80 px-3 text-xl text-[#123e3a] outline-none"
               />
             </label>
             <button
@@ -128,17 +128,17 @@ function GoalCard({
             </button>
           </div>
           <label className="mt-2 block">
-            <span className="text-xs font-medium text-[#123e3a]/65">Duration</span>
+            <span className="text-sm font-medium text-[#123e3a]/65">Duration</span>
             <input
               value={goal.duration}
               aria-label="Duration"
               placeholder="2 years"
               onChange={(event) => onDuration(event.target.value)}
-              className="mt-1 h-11 w-full rounded-lg border border-[#123e3a]/15 bg-white/80 px-3 text-base text-[#123e3a] outline-none placeholder:text-[#123e3a]/35"
+              className="mt-1 h-14 w-full rounded-lg border border-[#123e3a]/15 bg-white/80 px-3 text-xl text-[#123e3a] outline-none placeholder:text-[#123e3a]/35"
             />
           </label>
           <div className="mt-3 border-t border-[#123e3a]/10 pt-3">
-            <p className="text-xs font-medium text-[#123e3a]/65">Smaller goals</p>
+            <p className="text-sm font-medium text-[#123e3a]/65">Smaller goals</p>
             {goal.steps.length > 0 ? (
               <ul className="mt-2 flex flex-col gap-2">
                 {goal.steps.map((step, index) => (
@@ -147,11 +147,11 @@ function GoalCard({
                       value={step.title}
                       aria-label={`Smaller goal ${index + 1}`}
                       onChange={(event) => onStepTitle(step.id, event.target.value)}
-                      className="h-11 min-w-0 flex-1 rounded-lg border border-[#123e3a]/15 bg-white/80 px-3 text-base text-[#123e3a] outline-none"
+                      className="h-14 min-w-0 flex-1 rounded-lg border border-[#123e3a]/15 bg-white/80 px-3 text-xl text-[#123e3a] outline-none"
                     />
                     <button
                       type="button"
-                      className="h-11 shrink-0 px-2 text-sm text-[#123e3a]/70"
+                      className="h-14 shrink-0 px-2 text-lg text-[#123e3a]/70"
                       aria-label={`Remove smaller goal ${index + 1}`}
                       onClick={() => onRemoveStep(step.id)}
                     >
@@ -161,18 +161,18 @@ function GoalCard({
                 ))}
               </ul>
             ) : (
-              <p className="mt-2 text-sm leading-6 text-[#123e3a]/70">No smaller goals yet.</p>
+              <p className="mt-2 text-lg leading-7 text-[#123e3a]/70">No smaller goals yet.</p>
             )}
             <Button
               type="button"
               variant="outline"
-              className="mt-2 h-10 w-full border-[#123e3a]/20 bg-white/70 text-[#123e3a]"
+              className="mt-2 h-12 w-full border-[#123e3a]/20 bg-white/70 text-lg text-[#123e3a]"
               onClick={onAddStep}
             >
               Add a smaller goal
             </Button>
           </div>
-          <button type="button" className="mt-2 mb-2 h-10 text-sm text-[#123e3a]/70" onClick={onRemove}>
+          <button type="button" className="mt-2 mb-2 h-12 text-lg text-[#123e3a]/70" onClick={onRemove}>
             Remove this goal
           </button>
         </div>
@@ -185,8 +185,8 @@ function GoalCard({
           onClick={onOpen}
         >
           <span className="min-w-0 flex-1">
-            <span className="block truncate text-base font-medium text-[#123e3a]">{title}</span>
-            <span className="mt-0.5 block truncate text-sm text-[#123e3a]/65">{duration || "Add a duration"}</span>
+            <span className="block truncate text-xl font-medium text-[#123e3a]">{title}</span>
+            <span className="mt-0.5 block truncate text-lg text-[#123e3a]/65">{duration || "Add a duration"}</span>
           </span>
           <ChevronDown className="size-5 shrink-0 text-[#123e3a]" />
         </button>
