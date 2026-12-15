@@ -578,7 +578,7 @@ function DayScreen({
             ["day", "Today", CalendarDays],
             ["readme", "I AM...", BookOpen],
             ["todo", "To-do", ListChecks],
-            ["project", "Skill", Timer],
+            ["project", "Goals", Timer],
           ] as const
         ).map(([id, label, Icon]) => {
           const active = view === id
@@ -629,7 +629,7 @@ function DayScreen({
         <DialogContent>
           <DialogHeader>
             <DialogTitle>從新開始</DialogTitle>
-            <DialogDescription>每天的打卡和它的歷史會清掉。待辦、日記和 Skill 還在。</DialogDescription>
+            <DialogDescription>每天的打卡和它的歷史會清掉。待辦、日記和 Goals 還在。</DialogDescription>
           </DialogHeader>
           <DialogFooter>
             <Button type="button" variant="outline" className="h-11" onClick={() => setPeriodOpen(false)}>
