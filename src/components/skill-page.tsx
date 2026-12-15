@@ -40,9 +40,7 @@ export function SkillPage({ goals, onChange }: SkillPageProps) {
 
   return (
     <section className="mt-4 flex min-h-0 flex-1 flex-col" aria-label="Goals">
-      {goals.length === 0 ? (
-        <p className="text-lg leading-7 text-[#123e3a]/75">Long-term goals. Open one to list the smaller goals inside it.</p>
-      ) : (
+      {goals.length > 0 ? (
         <ul className="flex flex-col gap-2">
           {goals.map((goal) => (
             <GoalCard
@@ -63,7 +61,7 @@ export function SkillPage({ goals, onChange }: SkillPageProps) {
             />
           ))}
         </ul>
-      )}
+      ) : null}
       <Button
         type="button"
         variant="outline"
@@ -160,9 +158,7 @@ function GoalCard({
                   </li>
                 ))}
               </ul>
-            ) : (
-              <p className="mt-2 text-lg leading-7 text-[#123e3a]/70">No smaller goals yet.</p>
-            )}
+            ) : null}
             <Button
               type="button"
               variant="outline"
