@@ -146,6 +146,18 @@ export type ProjectStep = {
   substeps: ProjectStep[]
 }
 
+export type GoalStep = {
+  id: string
+  title: string
+}
+
+export type Goal = {
+  id: string
+  title: string
+  duration: string
+  steps: GoalStep[]
+}
+
 export type Project = {
   note: string
   links: ProjectLink[]
@@ -163,4 +175,5 @@ export type Store = {
   periodStart: string | null
   project: Project
   journal: Record<string, string>
+  goals: Goal[]
 }

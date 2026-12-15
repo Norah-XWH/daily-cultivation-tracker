@@ -1,7 +1,7 @@
 "use client"
 
 import { useEffect, useRef, useState, useSyncExternalStore, type ChangeEvent } from "react"
-import { BookOpen, CalendarDays, ChartColumnIncreasing, ChevronLeft, ChevronRight, ListChecks } from "lucide-react"
+import { BookOpen, CalendarDays, ChevronLeft, ChevronRight, ListChecks } from "lucide-react"
 import { DailyTodo } from "@/components/daily-todo"
 import { PerformanceBars } from "@/components/history-view"
 import { ReadmePage } from "@/components/readme-page"
@@ -77,6 +77,24 @@ function getSnapshot(): Snapshot {
 
 function remember(store: Store) {
   window.localStorage.setItem(STORAGE_KEY, JSON.stringify(store))
+}
+
+function StairUp({ className, strokeWidth = 2 }: { className?: string; strokeWidth?: number }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={strokeWidth}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      aria-hidden="true"
+    >
+      <path d="M4 20 7 17h3l3-3h3l3-3" />
+      <path d="M16 11h3v3" />
+    </svg>
+  )
 }
 
 export function RikeApp() {
@@ -362,7 +380,7 @@ function DayScreen({
         ) : null}
 
         {view === "project" ? (
-          <SkillPage />
+          <SkillPage goals={store.goals ?? []} onChange={(goals) => update((current) => ({ ...current, goals }))} />
         ) : view === "todo" ? (
           <DailyTodo
             selected={todoDate < CHECKLIST_START ? CHECKLIST_START : todoDate}
@@ -578,7 +596,7 @@ function DayScreen({
             ["day", "Today", CalendarDays],
             ["readme", "I AM...", BookOpen],
             ["todo", "To-do", ListChecks],
-            ["project", "Goals", ChartColumnIncreasing],
+            ["project", "Goals", StairUp],
           ] as const
         ).map(([id, label, Icon]) => {
           const active = view === id

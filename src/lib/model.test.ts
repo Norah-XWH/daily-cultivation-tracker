@@ -19,7 +19,12 @@ import {
   setRating,
   setMinutes,
   addProjectStep,
+  appendGoal,
+  appendGoalStep,
   finishProjectTimer,
+  setGoalDuration,
+  setGoalStepTitle,
+  setGoalTitle,
   toggleProjectStep,
   startNewPeriod,
   toggleCheck,
@@ -523,6 +528,29 @@ test("a step can hold substeps", () => {
     journal: {},
   })
   assert.deepEqual(legacy?.project.steps[0]?.substeps, [])
+})
+
+test("a long-term goal keeps its duration and smaller goals", () => {
+  const added = appendGoal([])
+  assert.ok(added.id)
+  let goals = setGoalTitle(added.goals, added.id, "Trade with a system")
+  goals = setGoalDuration(goals, added.id, "2 years")
+  goals = appendGoalStep(goals, added.id)
+  const stepId = goals[0]?.steps[0]?.id ?? ""
+  goals = setGoalStepTitle(goals, added.id, stepId, "Paper trade for 30 days")
+  const restored = normalizeStore({ ...createDefaultStore(), goals })
+  assert.equal(restored?.goals[0]?.title, "Trade with a system")
+  assert.equal(restored?.goals[0]?.duration, "2 years")
+  assert.equal(restored?.goals[0]?.steps[0]?.title, "Paper trade for 30 days")
+  const legacy = normalizeStore({
+    version: 2,
+    routines: [],
+    todos: [],
+    days: {},
+    project: { note: "", links: [], files: [], steps: [], hours: {} },
+    journal: {},
+  })
+  assert.deepEqual(legacy?.goals, [])
 })
 
 test("normalize drops a routine whose parts are empty", () => {

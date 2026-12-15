@@ -4,6 +4,8 @@ import type {
   ColorId,
   DayLog,
   Part,
+  Goal,
+  GoalStep,
   Project,
   ProjectFile,
   ProjectLink,
@@ -186,11 +188,57 @@ export function createDefaultStore(): Store {
     periodStart: null,
     project: emptyProject(),
     journal: {},
+    goals: [],
   }
 }
 
 export function emptyProject(): Project {
   return { note: "", links: [], files: [], steps: [], hours: {}, bankMinutes: 0 }
+}
+
+const MAX_GOALS = 40
+const MAX_GOAL_STEPS = 40
+
+export function appendGoal(goals: Goal[]): { goals: Goal[]; id: string } {
+  if (goals.length >= MAX_GOALS) return { goals, id: "" }
+  const goal: Goal = { id: uid(), title: "", duration: "", steps: [] }
+  return { goals: [...goals, goal], id: goal.id }
+}
+
+export function setGoalTitle(goals: Goal[], id: string, title: string): Goal[] {
+  return goals.map((goal) => (goal.id === id ? { ...goal, title: title.slice(0, 200) } : goal))
+}
+
+export function setGoalDuration(goals: Goal[], id: string, duration: string): Goal[] {
+  return goals.map((goal) => (goal.id === id ? { ...goal, duration: duration.slice(0, 80) } : goal))
+}
+
+export function removeGoal(goals: Goal[], id: string): Goal[] {
+  return goals.filter((goal) => goal.id !== id)
+}
+
+export function appendGoalStep(goals: Goal[], goalId: string): Goal[] {
+  return goals.map((goal) => {
+    if (goal.id !== goalId || goal.steps.length >= MAX_GOAL_STEPS) return goal
+    const step: GoalStep = { id: uid(), title: "" }
+    return { ...goal, steps: [...goal.steps, step] }
+  })
+}
+
+export function setGoalStepTitle(goals: Goal[], goalId: string, stepId: string, title: string): Goal[] {
+  return goals.map((goal) => {
+    if (goal.id !== goalId) return goal
+    return {
+      ...goal,
+      steps: goal.steps.map((step) => (step.id === stepId ? { ...step, title: title.slice(0, 200) } : step)),
+    }
+  })
+}
+
+export function removeGoalStep(goals: Goal[], goalId: string, stepId: string): Goal[] {
+  return goals.map((goal) =>
+    goal.id === goalId ? { ...goal, steps: goal.steps.filter((step) => step.id !== stepId) } : goal,
+  )
 }
 
 export function startNewPeriod(store: Store, _today: string): Store {
@@ -923,7 +971,37 @@ export function normalizeStore(input: unknown): Store | null {
     periodStart,
     project: normalizeProject(raw.project),
     journal: normalizeJournal(raw.journal),
+    goals: normalizeGoals(raw.goals),
   }
+}
+
+function normalizeGoals(input: unknown): Goal[] {
+  if (!Array.isArray(input)) return []
+  const goals: Goal[] = []
+  const seen = new Set<string>()
+  for (const item of input.slice(0, MAX_GOALS)) {
+    const raw = asRecord(item)
+    if (!raw || typeof raw.id !== "string" || !raw.id || seen.has(raw.id)) continue
+    seen.add(raw.id)
+    const steps: GoalStep[] = []
+    const seenSteps = new Set<string>()
+    if (Array.isArray(raw.steps)) {
+      for (const stepItem of raw.steps.slice(0, MAX_GOAL_STEPS)) {
+        const step = asRecord(stepItem)
+        if (!step || typeof step.id !== "string" || !step.id || seenSteps.has(step.id)) continue
+        if (typeof step.title !== "string") continue
+        seenSteps.add(step.id)
+        steps.push({ id: step.id, title: step.title.slice(0, 200) })
+      }
+    }
+    goals.push({
+      id: raw.id,
+      title: typeof raw.title === "string" ? raw.title.slice(0, 200) : "",
+      duration: typeof raw.duration === "string" ? raw.duration.slice(0, 80) : "",
+      steps,
+    })
+  }
+  return goals
 }
 
 function normalizeProject(input: unknown): Project {
