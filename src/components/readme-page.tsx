@@ -3,21 +3,21 @@
 import { useEffect, useState } from "react"
 
 const QUESTIONS = [
-  ["I AM GRATITUDE."],
-  ["I AM COURAGE."],
-  ["I AM PEACE."],
-  ["I AM POWER."],
-  ["I AM WHOLENESS."],
-  ["I AM LOVE."],
-  ["I AM RADIANCE."],
-  ["I AM FLOW."],
-  ["I AM ABUNDANCE."],
+  ["I AM GRATITUDE.", "我是感恩。"],
+  ["I AM COURAGE.", "我是勇氣。"],
+  ["I AM PEACE.", "我是平靜。"],
+  ["I AM POWER.", "我是力量。"],
+  ["I AM WHOLENESS.", "我是圓滿。"],
+  ["I AM LOVE.", "我是愛。"],
+  ["I AM RADIANCE.", "我是光。"],
+  ["I AM FLOW.", "我是自在。"],
+  ["I AM ABUNDANCE.", "我是富足。"],
 ]
 
 const LINES = QUESTIONS.map((lines) => lines.map((text) => [...text]))
 const TOTAL = LINES.reduce((sum, lines) => sum + lines.reduce((count, chars) => count + chars.length, 0), 0)
 const CHARS_PER_SECOND = 58 / 13
-const LINE_STYLE = { fontSize: "1.7rem", lineHeight: "2.35rem" }
+const LINE_STYLE = { lineHeight: 1.22 }
 const LOTUS_HOLD_MS = 6400
 
 export function ReadmePage() {
@@ -59,12 +59,16 @@ export function ReadmePage() {
   }, [])
 
   let read = Math.floor(cursor)
-  const rows = LINES.map((lines) => {
-    const chars = lines[0]
-    const shown = Math.max(0, Math.min(chars.length, read))
-    read -= chars.length
-    return { chars, shown }
-  }).filter((row) => row.shown > 0)
+  const groups = LINES.map((lines) => {
+    const rendered = lines
+      .map((chars) => {
+        const shown = Math.max(0, Math.min(chars.length, read))
+        read -= chars.length
+        return { chars, shown }
+      })
+      .filter((line) => line.shown > 0)
+    return rendered
+  }).filter((group) => group.length > 0)
 
   const finished = cursor >= TOTAL
 
@@ -82,12 +86,14 @@ export function ReadmePage() {
             <Lotus motion={motionOk} />
           </div>
         )}
-        <ul className="flex w-full list-none flex-col-reverse items-center gap-3">
-          {rows.map((row) => (
-            <li key={row.chars.join("")} className="w-full text-center">
-              <p className="font-lishu whitespace-nowrap" style={LINE_STYLE}>
-                <GuidedLine chars={row.chars} shown={row.shown} />
-              </p>
+        <ul className="flex w-full list-none flex-col-reverse items-center gap-1.5">
+          {groups.map((group) => (
+            <li key={group[0].chars.join("")} className="w-full text-center">
+              {group.map((line) => (
+                <p key={line.chars.join("")} className="font-lishu whitespace-nowrap" style={LINE_STYLE}>
+                  <GuidedLine chars={line.chars} shown={line.shown} />
+                </p>
+              ))}
             </li>
           ))}
         </ul>

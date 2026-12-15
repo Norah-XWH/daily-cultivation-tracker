@@ -174,8 +174,8 @@ body {
 
 .font-lishu {
   font-family: "Baoli SC", "Libian SC", "STLibian", "LiSu", "STLiti", "华文隶书", "SimLi", "Songti SC", "Noto Serif CJK SC", serif;
-  font-size: 1.7rem;
-  line-height: 2.35rem;
+  font-size: clamp(0.82rem, 1.85dvh, 1.28rem);
+  line-height: 1.22;
 }
 
 @keyframes celebrate-pop {
