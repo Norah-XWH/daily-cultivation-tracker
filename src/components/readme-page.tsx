@@ -3,15 +3,15 @@
 import { useEffect, useState } from "react"
 
 const QUESTIONS = [
-  ["I AM GRATITUDE.", "我是感恩。"],
-  ["I AM COURAGE.", "我是勇氣。"],
-  ["I AM PEACE.", "我是平靜。"],
-  ["I AM POWER.", "我是力量。"],
-  ["I AM WHOLENESS.", "我是圓滿。"],
-  ["I AM LOVE.", "我是愛。"],
-  ["I AM RADIANCE.", "我是光。"],
-  ["I AM FLOW.", "我是自在。"],
-  ["I AM ABUNDANCE.", "我是富足。"],
+  ["I AM GRATITUDE. 我是感恩。"],
+  ["I AM COURAGE. 我是勇氣。"],
+  ["I AM PEACE. 我是平靜。"],
+  ["I AM POWER. 我是力量。"],
+  ["I AM WHOLENESS. 我是圓滿。"],
+  ["I AM LOVE. 我是愛。"],
+  ["I AM RADIANCE. 我是光。"],
+  ["I AM FLOW. 我是自在。"],
+  ["I AM ABUNDANCE. 我是富足。"],
 ]
 
 const LINES = QUESTIONS.map((lines) => lines.map((text) => [...text]))
@@ -74,7 +74,7 @@ export function ReadmePage() {
 
   return (
     <article className="relative flex h-full min-h-full flex-col justify-end bg-[#F5F2E8] px-4 pb-6 pt-8" aria-label="I AM...">
-      <div className="w-full">
+      <div className="iam-sheet w-full">
         {finished && (
           <div
             className="pointer-events-none absolute left-1/2 z-10"
@@ -86,7 +86,7 @@ export function ReadmePage() {
             <Lotus motion={motionOk} />
           </div>
         )}
-        <ul className="flex w-full list-none flex-col-reverse items-center gap-1.5">
+        <ul className="flex w-full list-none flex-col-reverse items-center gap-3">
           {groups.map((group) => (
             <li key={group[0].chars.join("")} className="w-full text-center">
               {group.map((line) => (
