@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useState } from "react"
+import { useEffect, useLayoutEffect, useRef, useState } from "react"
 
 const QUESTIONS = [
   ["I AM GRATITUDE. 我是感恩。"],
@@ -23,6 +23,7 @@ const LOTUS_HOLD_MS = 6400
 export function ReadmePage() {
   const [cursor, setCursor] = useState(0)
   const [motionOk, setMotionOk] = useState(true)
+  const sheetRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches
@@ -71,10 +72,33 @@ export function ReadmePage() {
   }).filter((group) => group.length > 0)
 
   const finished = cursor >= TOTAL
+  const visible = groups.reduce((count, group) => count + group.reduce((sum, line) => sum + line.shown, 0), 0)
+
+  useLayoutEffect(() => {
+    const sheet = sheetRef.current
+    if (!sheet) return
+    const fit = () => {
+      sheet.style.removeProperty("--iam-fit")
+      const available = sheet.clientWidth
+      const lines = sheet.querySelectorAll("p")
+      let widest = 0
+      lines.forEach((line) => {
+        widest = Math.max(widest, line.scrollWidth)
+      })
+      if (widest <= available || available <= 0 || lines.length === 0) return
+      const current = parseFloat(getComputedStyle(lines[0]).fontSize)
+      if (!Number.isFinite(current) || current <= 0) return
+      const next = current * ((available - 2) / widest)
+      sheet.style.setProperty("--iam-fit", `${next}px`)
+    }
+    fit()
+    window.addEventListener("resize", fit)
+    return () => window.removeEventListener("resize", fit)
+  }, [visible])
 
   return (
     <article className="relative flex h-full min-h-full flex-col justify-end bg-[#F5F2E8] px-4 pb-6 pt-8" aria-label="I AM...">
-      <div className="iam-sheet w-full">
+      <div ref={sheetRef} className="iam-sheet w-full">
         {finished && (
           <div
             className="pointer-events-none absolute left-1/2 z-10"

@@ -174,12 +174,12 @@ body {
 
 .iam-sheet {
   container-type: inline-size;
+  overflow-x: clip;
 }
 
 .font-lishu {
   font-family: "Baoli SC", "Libian SC", "STLibian", "LiSu", "STLiti", "华文隶书", "SimLi", "Songti SC", "Noto Serif CJK SC", serif;
-  font-size: 1.65rem;
-  font-size: clamp(1.25rem, 8.4cqi, 1.85rem);
+  font-size: var(--iam-fit, clamp(1.25rem, 8.4cqi, 1.85rem));
   line-height: 1.4;
 }
 
